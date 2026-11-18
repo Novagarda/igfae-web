@@ -1,6 +1,6 @@
     <div class="row">
         <div class="nome left">
-            <a class="stretched-link bread-link carga-loading" href="<?php echo get_permalink(get_field('paxina_de_persoa', 'option')); ?><?php echo sanitize_title_for_query(sanitize_file_name($item->getFullName())); ?>/<?php echo $item->getId(); ?>" data-breadcurrent="persoal" data-breadparent="equipo">
+            <a class="stretched-link bread-link carga-loading" href="<?php echo esc_url( function_exists( 'igfae_personnel_profile_url' ) ? igfae_personnel_profile_url( $item ) : home_url( '/' ) ); ?>" data-breadcurrent="persoal" data-breadparent="equipo">
                 <?php echo $item->getSurname(); ?>, <?php echo $item->getName(); ?>
             </a>
         </div>

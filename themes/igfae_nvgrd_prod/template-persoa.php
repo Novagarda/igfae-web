@@ -5,15 +5,18 @@
 
  $parametros_url = get_query_var( 'id' );
  if ( $parametros_url === '' || $parametros_url === false ) {
-	 $persoal_page = get_field( 'pagina_de_personal', 'option' );
-	 if ( $persoal_page ) {
-		 wp_safe_redirect( get_permalink( $persoal_page ), 301 );
+	 $listing_id = igfae_personnel_listing_page_id();
+	 if ( $listing_id ) {
+		 wp_safe_redirect( get_permalink( $listing_id ), 301 );
 		 exit;
 	 }
 	 igfae_render_404( true );
  }
 
- $id_persona = substr( $parametros_url, strrpos( $parametros_url, '/' ) + 1 );
+ $id_persona = igfae_parse_personnel_id_from_path_param( $parametros_url );
+ if ( ! $id_persona ) {
+	 igfae_render_404( true );
+ }
  $personnel  = IgfaePersonal::fetch( '', null, null, $id_persona );
  if ( empty( $personnel ) || ! isset( $personnel[0] ) ) {
 	 igfae_render_404( true );

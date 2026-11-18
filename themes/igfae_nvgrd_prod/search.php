@@ -31,7 +31,9 @@ if($search_query){
         $post_data = new stdClass();
         $post_data->post_title = $persoa->getFullName();
         $post_data->post_type = 'persoal';
-        $post_data->guid = get_permalink(get_field('paxina_de_persoa', 'option')) . sanitize_title_for_query(sanitize_file_name($persoa->getFullName())) . "/" . $persoa->getId();
+        $post_data->guid = function_exists( 'igfae_personnel_profile_url' )
+            ? igfae_personnel_profile_url( $persoa )
+            : home_url( '/' );
         $post_data->categoria = $persoa->getCategory();
         $post_data->email = $persoa->getEmail();
         $phone = trim((string) $persoa->getPhone());

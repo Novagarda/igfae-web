@@ -18,6 +18,7 @@ if ( ! class_exists( 'Timber' ) ) {
 }
 
 require_once __DIR__ . '/lib/not-found.php';
+require_once __DIR__ . '/lib/personnel-urls.php';
 
 
 // Create our version of the TimberSite object
@@ -103,7 +104,7 @@ class StarterSite extends TimberSite {
 		global $wp;
 		$current_url 							= home_url( $wp->request );
 		$context['e_axenda'] 					= (strpos($current_url,'talk') !== false || strpos($current_url,'seminar') !== false || strpos($current_url,'outreach') !== false) ? true : false;
-		$context['e_persoa'] 					= (strpos($current_url,'persoa') !== false) ? true : false;
+		$context['e_persoa'] 					= (bool) preg_match( '#/perso(?:a|al)/#', $current_url );
 
 		if(is_singular( 'actividad' )){
 			$args_fillos = array(
@@ -400,13 +401,6 @@ function my_mce_before_init_insert_formats( $init_array ) {
 	}
 	add_filter('upload_mimes', 'allow_svg_upload');
   
-
-///// PERMALINKS
-add_action( 'init', 'nvgrd_url_getparam_init' ); 
-function nvgrd_url_getparam_init(){
-	add_rewrite_rule( '^persoa/(.*)/?', 'index.php?page_id=16091&id=$matches[1]', 'top' ); 
-//	add_rewrite_rule( '^persoal/(.*)/?', 'index.php?page_id=16085&id=$matches[1]', 'top' ); 
-}
 
 add_filter('query_vars', 'nvgrd_view_getparam_from_url');
 function nvgrd_view_getparam_from_url($vars) {
