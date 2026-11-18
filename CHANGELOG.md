@@ -9,6 +9,13 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.4] - 2026-11-18
+
+### Changed
+
+- **Staff profile URLs** *(theme + plugin)* — Canonical profiles live at `/persoal/{slug}/{id}/` (under the staff listing page). Legacy `/persoa/{slug}/{id}/` (all WPML languages) returns a single 301 to the canonical URL when the person exists, or HTTP 404 via `igfae_render_404()` when not. Bare `/persoa/` indexes redirect to the staff listing (`pagina_de_personal`). Internal links from the personnel table and search use `igfae_personnel_profile_url()`. The legacy profile wrapper page is excluded from the Yoast sitemap (virtual profile URLs are not sitemap entries).
+- **404 page layout** *(theme)* — Video overlay gradient; mobile/desktop flex spacing for status, copy, and credit; large 404 status on small screens; CTA hover limited to hover-capable devices; credit block inside the article (`404.twig`).
+
 ## [1.3.3] - 2026-11-13
 
 ### Added
