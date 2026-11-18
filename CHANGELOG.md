@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and theme WordPress headers stay in sync (see `tools/bump-version.sh`).
 
-## [Unreleased]
+Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
 ## [1.3.3] - 2026-11-13
 

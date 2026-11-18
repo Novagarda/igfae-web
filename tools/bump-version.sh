@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Sync monorepo version to VERSION, WordPress plugin/theme headers, and README "Current release".
-# Does not edit CHANGELOG — add the release section and date when cutting a prod release.
+# Does not edit CHANGELOG — in the release commit, add ## [x.y.z] - date at the top of CHANGELOG.md (no Unreleased section).
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -35,4 +35,4 @@ replace_line "$THEME" "s/^ \* Version: .*/ * Version: $NEW/"
 replace_line "$README" "s/^\*\*Current release:\*\* \`[^\`]*\`/**Current release:** \`$NEW\`/"
 
 echo "Version set to $NEW in VERSION, plugin header, theme header, and README."
-echo "Next: update CHANGELOG.md (release section + date), commit, git tag v$NEW, push, Deploy prod (USC)."
+echo "Next: add ## [$NEW] - YYYY-MM-DD at top of CHANGELOG.md, commit, git tag v$NEW, push, Deploy prod (USC)."

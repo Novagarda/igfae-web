@@ -109,10 +109,9 @@ No WP Migrate for code.
 
 **Pre** tracks `master` (no version bump per push). **Prod** = numbered release: same day you deploy to USC, the repo must show that version.
 
-1. During development, note changes under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md) (optional).
-2. When ready for prod, choose semver (`patch` / `minor`), run `./tools/bump-version.sh x.y.z` (updates [`VERSION`](VERSION), plugin/theme headers, and the **Current release** line here).
-3. Move changelog entries into `## [x.y.z] - YYYY-MM-DD`, leave `[Unreleased]` empty.
-4. Commit, `git tag vX.Y.Z`, push branch + tag, run **Deploy prod (USC)** on that commit.
+1. When ready for prod, choose semver (`patch` / `minor`), run `./tools/bump-version.sh x.y.z` (updates [`VERSION`](VERSION), plugin/theme headers, and the **Current release** line here).
+2. In the same release commit, add `## [x.y.z] - YYYY-MM-DD` at the top of [CHANGELOG.md](CHANGELOG.md) with what shipped (no `[Unreleased]` section).
+3. Commit, `git tag vX.Y.Z`, push branch + tag, run **Deploy prod (USC)** on that commit.
 
 Plugin `Version:`, theme `style.css` header, and **Current release** above always match [`VERSION`](VERSION).
 
