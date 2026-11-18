@@ -9,6 +9,12 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.5] - 2026-11-18
+
+### Fixed
+
+- **Staff profile URLs** *(theme + plugin)* — Revert the 1.3.4 move of profiles to `/persoal/{slug}/{id}/`. That release 301’d working `/persoa/{slug}/{id}/` URLs onto a new rewrite that was not active in production, so every profile 404’d. Profiles stay on the existing `/persoa/` rewrite; missing personnel still 404; bare `/persoa/` still redirects to the staff listing.
+
 ## [1.3.4] - 2026-11-18
 
 ### Changed
