@@ -11,9 +11,14 @@
 		{% endif %}
 	{% endfor %}
 
+	{% set hero_bg = post.hero_bg|default('') %}
+
 	<div class="page-wrapper">
 
-		<div class="medioalto flex alinha-medio pad persoaltop linha-baixa{{ anclas ? ' con-anclas':''}}{{ post.introducion ? ' medioalto-60 cabecera-page' : '' }}">
+		<div class="medioalto flex alinha-medio pad persoaltop linha-baixa{{ anclas ? ' con-anclas':''}}{{ post.introducion ? ' medioalto-60 cabecera-page' : '' }}{{ hero_bg ? ' medioalto--' ~ hero_bg : '' }}">
+			{% if hero_bg == 'blobs' %}
+				{% include 'partials/blobs-hero.twig' %}
+			{% endif %}
 			<div class='safe-space-x2'></div>
 			<h1 class="--font-size-xxxl --font-size-mb-xl azul{{ post.introducion ? ' --spacing-s-b' : '' }}">{{post.title}}</h1>
 			{% if post.introducion %}

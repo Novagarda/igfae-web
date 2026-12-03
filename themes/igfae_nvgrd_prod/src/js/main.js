@@ -38,10 +38,12 @@ import Igfae from './modules/igfae'
 import Slider from './modules/slider'
 import Preload from './modules/preload'
 import Video from './modules/video'
+import BlobsHero from './modules/blobs'
 
 viewportUnitsBuggyfill.init()
 
 const IGFAE = new Igfae();
+const blobsHero = new BlobsHero();
 
 const initFun = () => {
   new Debug().init()
@@ -57,6 +59,7 @@ const initFun = () => {
   IGFAE.once()
   new Slider().init()
   new Video().init()
+  blobsHero.init()
 }
 
 
@@ -85,9 +88,11 @@ document.addEventListener('swup:page:view', (event) => {
   new Video().init()
   new Marquee().init()
   new Nav().recarga()
+  blobsHero.init()
 });
 
 document.addEventListener('swup:visit:start', (event) => {
+  blobsHero.destroy()
   IGFAE.limparAoInicio()
 });
 

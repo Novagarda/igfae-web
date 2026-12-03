@@ -40,15 +40,9 @@
 	<div id="swup" class="transition-fade">
 
 
-		<div class="brandtop">
-
-			<div class="loganima azul --font-size-xxs">
-				<span>Instituto Galego</span>
-				<span>de Física</span>
-				<span>de Altas Enerxías</span>
-			</div>
-			<img class="brandtop-right" src="{{ theme_uri_versioned('assets/img/igfae-logo-circulos.svg') }}"/>
-		</div>
+		{% block hero_header %}
+			{% include 'partials/brandtop.twig' %}
+		{% endblock %}
 
 		{% block content %}
 			Sorry, no content

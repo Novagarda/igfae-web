@@ -1,0 +1,196 @@
+// Fondo estático Blob A (Figma 1084×512). Solo .medioalto--blobs.
+
+.medioalto--blobs {
+  position: relative;
+  overflow: hidden;
+
+  > h1,
+  > .safe-space-x2,
+  > .intro {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.igfae-blobs {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+  background: #f4f4f4;
+}
+
+.igfae-blobs-canvas {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  min-height: 100%;
+  aspect-ratio: 1084 / 512;
+}
+
+.igfae-blob {
+  position: absolute;
+  border-radius: 50%;
+  width: var(--w);
+  height: var(--h);
+  left: var(--x);
+  top: var(--y);
+  --dx: 0px;
+  --dy: 0px;
+  --ds: 1;
+  --dr: 0deg;
+  transform: translate(-50%, -50%) translate(var(--dx), var(--dy))
+    rotate(calc(var(--r) + var(--dr))) scale(var(--ds));
+  filter: blur(var(--b));
+  background: var(--c);
+  opacity: var(--o, 1);
+  will-change: transform, filter;
+  pointer-events: none;
+
+  &:nth-child(1) {
+    --w: 51.66%;
+    --h: 39.06%;
+    --x: 71.03%;
+    --y: 6.84%;
+    --r: -22deg;
+    --b: 28px;
+    --c: #7fd3ff;
+  }
+
+  &:nth-child(2) {
+    --w: 51.66%;
+    --h: 40.74%;
+    --x: 78.15%;
+    --y: 8.51%;
+    --r: -24.57deg;
+    --b: 28px;
+    --c: #ffb3c7;
+  }
+
+  &:nth-child(3) {
+    --w: 50.34%;
+    --h: 41.02%;
+    --x: 85.27%;
+    --y: 12.28%;
+    --r: -28.57deg;
+    --b: 28px;
+    --c: #ff5a5f;
+  }
+
+  &:nth-child(4) {
+    --w: 42.44%;
+    --h: 42.13%;
+    --x: 91.86%;
+    --y: 22.6%;
+    --r: -38.57deg;
+    --b: 28px;
+    --c: #ff9a3c;
+  }
+
+  &:nth-child(5) {
+    --w: 34.53%;
+    --h: 41.29%;
+    --x: 96.8%;
+    --y: 38.5%;
+    --r: -55.71deg;
+    --b: 28px;
+    --c: #ffd93d;
+  }
+
+  &:nth-child(6) {
+    --w: 31.37%;
+    --h: 39.06%;
+    --x: 99.43%;
+    --y: 57.48%;
+    --r: -72.86deg;
+    --b: 28px;
+    --c: #45d08c;
+  }
+
+  &:nth-child(7) {
+    --w: 31.1%;
+    --h: 38.78%;
+    --x: 100.16%;
+    --y: 77.01%;
+    --r: -80deg;
+    --b: 28px;
+    --c: #4a6bff;
+  }
+
+  &:nth-child(8) {
+    --w: 29.52%;
+    --h: 37.11%;
+    --x: 100.55%;
+    --y: 93.75%;
+    --r: -80deg;
+    --b: 28px;
+    --c: #9b5cff;
+  }
+
+  &:nth-child(9) {
+    --w: 25.83%;
+    --h: 18.32%;
+    --x: 78.01%;
+    --y: 7.3%;
+    --r: -24.52deg;
+    --b: 19px;
+    --c: #ffffff;
+    --o: 0.8;
+  }
+
+  &:nth-child(10) {
+    --w: 27.68%;
+    --h: 39.06%;
+    --x: 101.48%;
+    --y: 85.94%;
+    --r: -80deg;
+    --b: 25px;
+    --c: #8b5e3c;
+    --o: 0.95;
+  }
+
+  &:nth-child(11) {
+    --w: 23.99%;
+    --h: 35.16%;
+    --x: 103.32%;
+    --y: 101.56%;
+    --r: -80deg;
+    --b: 23px;
+    --c: #1a1a1a;
+    --o: 0.9;
+  }
+}
+
+@include media-breakpoint-down(sm) {
+  .igfae-blobs {
+    left: -12%;
+    width: 112%;
+    -webkit-mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 28%,
+      rgba(0, 0, 0, 0.35) 42%,
+      #000 58%
+    );
+    mask-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      transparent 28%,
+      rgba(0, 0, 0, 0.35) 42%,
+      #000 58%
+    );
+  }
+
+  .igfae-blobs-canvas {
+    width: 118%;
+    min-height: 115%;
+    transform: scale(1.2);
+    transform-origin: 100% 0;
+  }
+
+  .igfae-blob {
+    filter: blur(calc(var(--b) * 0.72));
+  }
+}
