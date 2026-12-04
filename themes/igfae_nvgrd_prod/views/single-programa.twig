@@ -20,7 +20,7 @@
 		</div>
 
 		{# ANCLAS #}
-		{% include "partials/anclas.twig" with {'internas': 'si'} %}
+		{% include "partials/anclas.twig" with {'internas': 'si', 'show_proxectos': false} %}
 
 		<div class="grid grid-2der pad --spacing-l-t --spacing-xl-b">
 			<div class="left">
@@ -66,9 +66,6 @@
 
 		{# PUBLICACIÓNS #}
 		{% include "partials/bloque-publicacions.twig" with {'id_programa': post.id_do_programa} %}
-
-		{# PROXECTOS #}
-		{% include "partials/bloque-proxectos.twig" with {'id_programa': post.id_do_programa} %}
 
 		{# OFERTAS #}
 		{% if jobs_abertos %}

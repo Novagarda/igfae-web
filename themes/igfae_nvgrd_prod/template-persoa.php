@@ -21,9 +21,6 @@
  $persoa = $personnel[0];
  $research_program      = $persoa->getResearchProg();
  $research_program_raw  = $persoa->getResearchProgRaw();
- $publications          = $persoa->getPublications();
- $projects              = $persoa->getProjects();
-
  get_header('', array( 'titulo_pax' => $persoa->getFullName() ));
 
 ?>
@@ -160,55 +157,6 @@
                 </div>
             <?php endif; ?>
 
-
-            <?php if ( $publications  ): ?>
-                <div class="bloque persoa-publications --spacing-xl">
-                    <h4 class="azul pad-lados"><?php _e( 'Recent Publications', 'ifgae-content-viewer' ); ?></h4>
-                    <ul class="persoa-list-cv">
-                        <?php 
-                        $contador=0;
-                        foreach( $publications as $publication ): 
-                            if($contador<10){
-                            ?>
-                        <li class="--font-size-xs">
-                            <?php if(str_contains($publication, '#')){ ?>
-                                <?php list($publicationTitle,$publicationLink)=explode('#',$publication); ?>
-                                <a class="stretched-link" href="<?php echo 'https://doi.org/'.$publicationLink;?>" target="_blank">
-                                <?php echo $publicationTitle; ?> 
-                                </a>
-                            <?php }else{ ?>
-                                <?php echo $publication; ?> 
-                            <?php } ?>
-
-                            <?php include 'views/partials/arrow.twig'; ?>
-                        </li>
-                        <?php 
-                        }
-                        $contador++;
-                        endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>    
-
-            <?php if ( $projects ): ?>
-                <div class="bloque persoa-projects">
-                    <h4 class="azul pad-lados"><?php _e( 'Recent Projects', 'ifgae-content-viewer' ); ?></h4>
-                    <ul class="persoa-list-cv">
-                        <?php 
-                        $contador = 0;    
-                        foreach( $projects as $project ): 
-                        if($contador<10){
-                        ?>
-                        <li class="--font-size-xs"><?php echo $project; ?>
-                        <?php include 'views/partials/arrow.twig'; ?>
-                        </li>
-                        <?php 
-                        }
-                        $contador++;
-                        endforeach; ?>
-                    </ul>
-                </div>
-            <?php endif; ?>
 
         </div>
 

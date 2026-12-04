@@ -19,7 +19,9 @@
 			{% if internas == 'si' %}
 				<a class="tags-item btnazul btn-xs" href="#persoal">{{_e('Persoal', 'nvgrd')}}</a>
 				<a class="tags-item btnazul btn-xs" href="#publicacions">{{_e('Publicacións', 'nvgrd')}}</a>
-				<a class="tags-item btnazul btn-xs" href="#proxectos">{{_e('Proxectos', 'nvgrd')}}</a>
+				{% if show_proxectos is not defined or show_proxectos %}
+					<a class="tags-item btnazul btn-xs" href="#proxectos">{{_e('Proxectos', 'nvgrd')}}</a>
+				{% endif %}
 			{% endif %}
 
 			{% if jobs_abertos %}
