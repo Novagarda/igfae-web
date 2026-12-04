@@ -9,6 +9,12 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.6] - 2026-12-04
+
+### Added
+
+- **Animated hero background (flexible pages)** *(theme)* — Page-level ACF `hero_bg` (*Configuracion páxina* / *Fondo cabecera*; option `blobs`) adds an eleven-blob header on default `page.twig` heroes. Soft ambient drift and GSAP crossfade between Progress Pride and trans flag palettes; honours `prefers-reduced-motion`. Reusable selector for future hero backgrounds. See `themes/igfae_nvgrd_prod/docs/fondo-cabecera.md`.
+
 ## [1.3.5] - 2026-11-18
 
 ### Fixed
