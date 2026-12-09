@@ -1,3 +1,6 @@
+<?php
+	$articleAbstract = ($item->getType() == 'article') ? trim((string) $item->getAbstract()) : '';
+?>
 <article class="list01">
 	<div class="left">
 		<?php 
@@ -23,8 +26,15 @@
 
 	<div class="right">
 		<?php echo ($item->getTitle()) ? '<h3 class="--font-size-s"><button type="button" class="ver-emerxente text-left stretched-link" data-index="'.$index.'" onclick="abrirEmerxente()">'.$item->getTitle().'</button></h3>': ''; ?>
-		<?php if($item->getType() == 'article' && $item->getJournal()): ?>
-			<p class="list01-meta --font-size-xxs"><?php echo $item->getJournal(); ?></p>
+		<?php if($item->getType() == 'article' && ($item->getJournal() || $articleAbstract !== '')): ?>
+			<div class="list01-detalle">
+				<?php if($item->getJournal()): ?>
+					<p class="list01-meta --font-size-xxs"><?php echo $item->getJournal(); ?></p>
+				<?php endif; ?>
+				<?php if($articleAbstract !== ''): ?>
+					<p class="list01-abstract --font-size-xxs"><?php echo esc_html($articleAbstract); ?></p>
+				<?php endif; ?>
+			</div>
 		<?php endif; ?>
 	</div>
 
@@ -104,6 +114,12 @@
 			<div>
 				<p><?php _e('Journal','ifgae-content-viewer'); ?></p>
 				<p><?php echo $item->getJournal(); ?></p>
+			</div>
+		<?php endif; ?>
+
+		<?php if($item->getType() == 'article' && $articleAbstract !== ''): ?>
+			<div>
+				<p class="emerxente-abstract"><?php echo esc_html($articleAbstract); ?></p>
 			</div>
 		<?php endif; ?>
 

@@ -8,8 +8,9 @@ class IgfaeArticle extends IgfaePublication {
 	protected $_arxiv			= NULL;		//arxiv
 	protected $_local_authors	= NULL;		//local authors
 	protected $_all_authors		= NULL;		//all_authors
+	protected $_abstract		= NULL;		//IGFAE_Articles.Abstract
 
-	public function __construct($title = NULL, $author = NULL, $date = NULL, $journal = NULL, $volume = NULL, $pages = NULL, $doi = NULL, $arxiv = NULL, $local_authors = [], $all_authors = [] ) {
+	public function __construct($title = NULL, $author = NULL, $date = NULL, $journal = NULL, $volume = NULL, $pages = NULL, $doi = NULL, $arxiv = NULL, $local_authors = [], $all_authors = [], $abstract = NULL ) {
 		$this->_type 			= 'article';
 		$this->_title 			= $title; 	//title
 		$this->_author 			= $author;	//first_author
@@ -21,6 +22,7 @@ class IgfaeArticle extends IgfaePublication {
 		$this->_local_authors	= $local_authors;
 		$this->_pages			= $pages;
 		$this->_all_authors		= $all_authors;
+		$this->_abstract		= $abstract;
 	}
 
 	public static function all($type=null, $year = NULL, $page = NULL, $amount = 10, $researchLine = null ) {
@@ -92,7 +94,8 @@ class IgfaeArticle extends IgfaePublication {
 			a.ArxivRef as 'arxiv', 
 			a.ResearchLine as 'resLine',
 			a.AuthorList as 'local_authors', 
-			a.AllAuthors as 'all_authors' 
+			a.AllAuthors as 'all_authors',
+			a.Abstract as 'abstract'
 		FROM 
 			IGFAE_Articles a
 		{$where}
@@ -122,7 +125,8 @@ class IgfaeArticle extends IgfaePublication {
 				$publication->doi, 
 				$publication->arxiv, 
 				$publication->local_authors, 
-				$publication->all_authors
+				$publication->all_authors,
+				$publication->abstract
 			);
 		}
 		
@@ -214,7 +218,8 @@ class IgfaeArticle extends IgfaePublication {
 				a.JournalRef as 'journal', 
 				a.ArxivRef as 'arxiv', 
 				a.AuthorList as 'local_authors', 
-				a.AllAuthors as 'all_authors' 
+				a.AllAuthors as 'all_authors',
+				a.Abstract as 'abstract'
 			FROM 
 				IGFAE_Articles a
 				{$searchConditions}
@@ -242,7 +247,8 @@ class IgfaeArticle extends IgfaePublication {
 					$publication->doi, 
 					$publication->arxiv, 
 					$publication->local_authors, 
-					$publication->all_authors
+					$publication->all_authors,
+					$publication->abstract
 				);
 			}
 		}
@@ -321,5 +327,9 @@ class IgfaeArticle extends IgfaePublication {
 
 	public function getAllAuthors() {
 		return $this->_all_authors;
+	}
+
+	public function getAbstract() {
+		return $this->_abstract;
 	}
 }
