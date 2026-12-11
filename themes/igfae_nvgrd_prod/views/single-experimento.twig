@@ -35,7 +35,7 @@
 			</div>
 
 			{# ANCLAS #}
-			{% include "partials/anclas.twig" with {'internas': 'si'} %}
+			{% include "partials/anclas.twig" with {'internas': 'si', 'show_proxectos': false} %}
 
 
 			<div class="grid grid-2der experimento pad --spacing-xs-t">
@@ -84,9 +84,6 @@
 
 			{# PUBLICACIÓNS #}
 			{% include "partials/bloque-publicacions.twig" with {'id_programa': programa_do_experimento} %}
-
-			{# PROXECTOS #}
-			{% include "partials/bloque-proxectos.twig" with {'id_programa': programa_do_experimento} %}
 
 			<div class="bloques-flexibles">
 				{% include "blocks/flexible.twig" %}
