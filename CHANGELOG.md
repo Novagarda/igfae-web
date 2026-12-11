@@ -9,6 +9,17 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.7] - 2026-12-11
+
+### Added
+
+- **Publication abstracts** *(plugin + theme)* — IGFAE article `Abstract` is loaded in the article model and shown (escaped) below the journal name in the publications list item and in the detail overlay; list styling in `_utils.scss`.
+
+### Changed
+
+- **IGFAE DB blocks on profiles and taxonomy singles** *(theme)* — Remove project and publication blocks from person profiles (`template-persoa.php`). On research area and programme singles, drop project sections but keep publications; hide the projects nav anchor in `anclas.twig` where it no longer applies.
+- **Experiment single pages** *(theme)* — Hide the projects section and nav anchor on experiment singles; publications remain visible (IGFAE database display request).
+
 ## [1.3.6] - 2026-12-04
 
 ### Added
