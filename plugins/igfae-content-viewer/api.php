@@ -124,21 +124,21 @@ function api_igfae_filter_events()
 	$logInfo .= "[".date("d/m/Y - h:i:s")."] Events: ".print_r($_POST, true)."\n";
     //file_put_contents(IGFAE_PATH.'custom.log', $logInfo, FILE_APPEND);
 	*/
-    $keywords 	= $_POST['igfae-keywords'];
+    $keywords 	= isset( $_POST['igfae-keywords'] ) ? sanitize_text_field( wp_unslash( $_POST['igfae-keywords'] ) ) : '';
     $type 		= NULL;
     $year		= NULL;
     $page 		= 0;
 
-    if( $_POST['igfae-type'] != 'all') {
-    	$type 	= $_POST['igfae-type'];
+    if ( isset( $_POST['igfae-type'] ) && $_POST['igfae-type'] !== 'all' ) {
+    	$type 	= sanitize_text_field( wp_unslash( $_POST['igfae-type'] ) );
     }
 
-    if( $_POST['igfae-type2'] != 'all') {
-    	$year 	= $_POST['igfae-type2'];
+    if ( isset( $_POST['igfae-type2'] ) && $_POST['igfae-type2'] !== 'all' ) {
+    	$year 	= sanitize_text_field( wp_unslash( $_POST['igfae-type2'] ) );
     }
 
     if ( isset( $_POST['igfae-page'] ) ) {
-    	$page = $_POST['igfae-page'];
+    	$page = max( 0, (int) $_POST['igfae-page'] );
     }
 
     if ( $type ) {
@@ -253,12 +253,15 @@ add_action("wp_ajax_igfae_events_calendar", "api_igfae_events_calendar");
 add_action("wp_ajax_nopriv_igfae_events_calendar", "api_igfae_events_calendar");	
 function api_igfae_events_calendar()
 {
-    $start 	= $_POST['start'];
-    $end 	= $_POST['end'];
-    
-    //$events = IgfaeEventCalendar::all();
+    $keywords = isset($_POST['igfae-keywords']) ? sanitize_text_field(wp_unslash($_POST['igfae-keywords'])) : '';
+    $type = isset($_POST['igfae-type']) && $_POST['igfae-type'] !== 'all'
+        ? sanitize_text_field(wp_unslash($_POST['igfae-type']))
+        : null;
+    $year = isset($_POST['igfae-type2']) && $_POST['igfae-type2'] !== 'all'
+        ? sanitize_text_field(wp_unslash($_POST['igfae-type2']))
+        : null;
 
-	$events = IgfaeEvent::fetchJSON();
+	$events = IgfaeEvent::fetchCalendarJSON($keywords, $year, $type);
 	/*
 	$event = new IgfaeEventCalendar( 
 		count($events)+1,

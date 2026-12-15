@@ -4,16 +4,15 @@
     global $wp_query;
 
     $years = [ 'all' => __( 'Todos', 'ifgae-content-viewer' ) ];
-    foreach( IgfaeEvent::getAllYears() as $year ) {
-        $years[ $year ] = $year;
+    foreach ( IgfaeEvent::getAllYears() as $eventYear ) {
+        $years[ $eventYear ] = $eventYear;
     }
 
+    $year = null;
     if ( isset( $wp_query->query_vars[ 'date' ] ) ) {
         $year = intval( urldecode( $wp_query->query_vars[ 'date' ] ) );
-    } else {
-        $year = NULL;
-        $yearText = 'all';
     }
+    $yearFilterSelected = $year ? (string) $year : 'all';
     if ( isset( $wp_query->query_vars[ 'type' ] ) ) {
         $type = strtolower($wp_query->query_vars[ 'type' ]);
     } else {
@@ -41,7 +40,7 @@
                     'nome'      => 'igfae-type2',
                     'tipo'      => 'radio',
                     'items'     => $years,
-                    'selected'  => $year
+                    'selected'  => $yearFilterSelected
                 ] 
             ]
         ]);
@@ -52,7 +51,12 @@
 
 <div id="igfae-search-results" class="igfae-search-results">
     <?php 
-    $eventos = IgfaeEvent::fetch( '', $year, 0, $limit, $type, 'Y', $order, '', $destacados, $upcoming);
+    $limit = isset( $limit ) ? max( 1, (int) $limit ) : 20;
+    $paginar = isset( $paginar ) ? filter_var( $paginar, FILTER_VALIDATE_BOOLEAN ) : true;
+    $order = ! empty( $order ) ? $order : 'DESC';
+    $destacados = ! empty( $destacados );
+    $upcoming = ! empty( $upcoming );
+    $eventos = IgfaeEvent::fetch( '', $year, 0, $limit, $type, 'Y', $order, null, $destacados ? true : null, $upcoming );
     if(!$paginar){
         igfae_get_template_part( 'events', 'block', $eventos );
     }else{

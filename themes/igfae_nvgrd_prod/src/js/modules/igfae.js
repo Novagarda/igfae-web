@@ -14,11 +14,30 @@ export default class Igfae {
     moverCaixaPersoa();
     abrirFiltros();
 
+    function buildEventsFormData(form, extra = null) {
+      const data = new FormData(form);
+      if (!data.get('igfae-type')) {
+        data.set('igfae-type', 'all');
+      }
+      if (!form.querySelector('[name="igfae-type2"]:checked')) {
+        data.set('igfae-type2', 'all');
+      }
+      if (!data.get('igfae-keywords')) {
+        data.set('igfae-keywords', '');
+      }
+      if (extra) {
+        Object.entries(extra).forEach(([key, value]) => data.append(key, value));
+      }
+      return data;
+    }
+
     // AJAX IGFAE PLUGIN
-    const igfaeResultsSubmitBtn = document.querySelector("#igfae-search-form input[type='submit']");
-    if (igfaeResultsSubmitBtn) {
+    const igfaeSearchForm = document.querySelector("#igfae-search-form");
+    const igfaeResultsSubmitBtn = igfaeSearchForm?.querySelector("input[type='submit']");
+    if (igfaeSearchForm && igfaeResultsSubmitBtn && !igfaeSearchForm.dataset.igfaeAjaxBound) {
+      igfaeSearchForm.dataset.igfaeAjaxBound = '1';
       igfaeResultsSubmitBtn.addEventListener("click", function (event) {
-        sendForm(document.querySelector('#igfae-search-form'), new FormData(document.querySelector('#igfae-search-form')));
+        sendForm(igfaeSearchForm, buildEventsFormData(igfaeSearchForm));
         event.preventDefault();
 
         if (mobileCheck()) {
@@ -29,27 +48,28 @@ export default class Igfae {
     }
 
     const igfaeResultsDiv = document.querySelector("#igfae-search-results");
-    if (igfaeResultsDiv) {
+    if (igfaeResultsDiv && !igfaeResultsDiv.dataset.igfaePaginationBound) {
+      igfaeResultsDiv.dataset.igfaePaginationBound = '1';
       igfaeResultsDiv.addEventListener("click", function (event) {
 
         if (event.target.closest("#igfae-pagination li.disabled > a")) {
           event.preventDefault();
         }
 
-        if (event.target.closest("#igfae-pagination li:not(.disabled) > a")) {
-          //event.preventDefault();
-          var page = event.target.dataset.page;
-          var formData = new FormData(document.querySelector("#igfae-search-form"));
-          formData.append('igfae-page', page);
-          sendForm(document.querySelector("#igfae-search-form"), formData);
+        const pageLink = event.target.closest("#igfae-pagination li:not(.disabled) > a");
+        if (pageLink) {
+          event.preventDefault();
+          const page = pageLink.dataset.page;
+          const form = document.querySelector("#igfae-search-form");
+          if (!form) return;
+          sendForm(form, buildEventsFormData(form, { 'igfae-page': page }));
         }
 
       });
     }
 
     function sendForm(form, data) {
-      console.log(data);
-      onFormBeforeSend(form, xhr);
+      onFormBeforeSend(form);
       var xhr = new XMLHttpRequest();
       xhr.open(form.getAttribute("method"), form.getAttribute("action"), true);
       xhr.onload = function () {
@@ -67,14 +87,22 @@ export default class Igfae {
       xhr.send(data);
     }
 
-    function onFormBeforeSend(form, xhr, settings) {
+    function onFormBeforeSend(form) {
       const loadingLayer = document.querySelector('#loading-full')
-      loadingLayer.anim.play()
-      document.querySelector('#igfae-search-results').classList.toggle('hidden');
+      if (loadingLayer?.anim) {
+        loadingLayer.anim.play()
+      }
+      document.querySelector('#igfae-search-results')?.classList.add('hidden');
     }
 
     function onFormSuccess(form, response) {
-      document.querySelector('#igfae-search-results').innerHTML = response;
+      const results = document.querySelector('#igfae-search-results');
+      if (results) {
+        results.innerHTML = response;
+      }
+      if (form?.querySelector('input[name="action"]')?.value === 'igfae_filter_events') {
+        document.dispatchEvent(new CustomEvent('igfae:events-filtered'));
+      }
     }
 
     function onFormError(form, xhr, textStatus, errorThrown) {
@@ -86,10 +114,12 @@ export default class Igfae {
 
       setTimeout(() => {
         const loadingLayer = document.querySelector('#loading-full')
-        loadingLayer.anim.reverse()
+        if (loadingLayer?.anim) {
+          loadingLayer.anim.reverse()
+        }
       }, 10);
 
-      document.querySelector('#igfae-search-results').classList.toggle('hidden');
+      document.querySelector('#igfae-search-results')?.classList.remove('hidden');
     }
 
     // MOVER CAIXAS EMERXENTES

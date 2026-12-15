@@ -97,7 +97,11 @@ class IgfaeEvent {
 	}
 
 	public static final function fetchJSON() {
-		$events = self::fetch( '', NULL, NULL, NULL, NULL );
+		return self::fetchCalendarJSON();
+    }
+
+	public static final function fetchCalendarJSON( $keywords = '', $year = null, $type = null ) {
+		$events = self::fetch( $keywords, $year, null, null, $type, 'Y-m-d H:i:s', 'ASC' );
 
 		$result = [];
 
@@ -108,11 +112,6 @@ class IgfaeEvent {
 		foreach ($events as $event) {
 			$result[] = $event->jsonSerialize();
 		}
-
-		/*
-		$logInfo .= "[".date("d/m/Y - h:i:s")."] Events: ".print_r($result, true)."\n";
-    	//file_put_contents(IGFAE_PATH.'custom.log', $logInfo, FILE_APPEND);
-    	*/
 
  		return $result;
     }
@@ -159,7 +158,18 @@ class IgfaeEvent {
         ];
 
         if ($this->getId()) {
+        	$toJson['id'] = $this->getId();
         	$toJson['url'] = $this->getUrl();
+        }
+
+        $typeName = $this->getTypeName();
+        if ($typeName) {
+        	$toJson['typeName'] = $typeName;
+        }
+
+        $image = $this->getImage();
+        if ($image) {
+        	$toJson['image'] = $image;
         }
 
         return $toJson;

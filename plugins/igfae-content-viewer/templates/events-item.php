@@ -2,7 +2,7 @@
 	$typeLabel = $item->getTypeName();
 ?>
 
-<article class="list01">
+<article class="list01<?php echo igfae_event_is_past($item) ? ' is-pasado' : ''; ?>">
 	
 	<div class="left">
 

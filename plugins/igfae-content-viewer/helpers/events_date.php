@@ -1,5 +1,28 @@
 <?php
 
+function igfae_event_is_past($event) {
+	if (!$event || !method_exists($event, 'getDate') || !$event->getDate()) {
+		return false;
+	}
+
+	$endTs = null;
+	if (method_exists($event, 'getFinalDate') && $event->getFinalDate('U')) {
+		$endTs = (int) $event->getFinalDate('U');
+	} else {
+		$endTs = (int) $event->getDate('U');
+	}
+
+	if (!$endTs) {
+		return false;
+	}
+
+	if (date('H:i:s', $endTs) === '00:00:00') {
+		$endTs = strtotime(date('Y-m-d', $endTs) . ' 23:59:59');
+	}
+
+	return $endTs < time();
+}
+
 function igfae_event_get_date_display($event) {
 	if (!$event || !method_exists($event, 'getDate') || !$event->getDate()) {
 		return null;

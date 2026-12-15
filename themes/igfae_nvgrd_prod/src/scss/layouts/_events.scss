@@ -1,3 +1,39 @@
+@mixin event-grid-inner-card {
+    border: 1px solid var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+    padding: var(--spacing-s);
+    height: 100%;
+
+    >* {
+        z-index: 1;
+    }
+
+    .block-job-postover {
+        z-index: 0;
+    }
+
+    .bottom {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: end;
+        column-gap: var(--spacing-s);
+
+        img {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+        }
+
+        .img-blue {
+            aspect-ratio: 1 / 1;
+        }
+    }
+}
+
 .events-grid {
     display: flex;
     flex-direction: row;
@@ -41,23 +77,8 @@
     }
 
     .event-grid-inner {
-        border: 1px solid var(--white);
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        position: relative;
-        overflow: hidden;
-        padding: var(--spacing-s);
+        @include event-grid-inner-card;
         @include transition(color, 0.3s);
-        height: 100%;
-
-        >* {
-            z-index: 1;
-        }
-
-        .block-job-postover {
-            z-index: 0;
-        }
 
         @media (hover: hover) {
             &:hover {
@@ -74,23 +95,6 @@
                     background-color: var(--blue);
                 }
             }
-        }
-    }
-
-    .bottom {
-        display: grid;
-        grid-template-columns: 1.2fr 0.8fr;
-        align-items: end;
-        column-gap: var(--spacing-s);
-
-        img {
-            object-fit: cover;
-            width: 100%;
-            height: 100%;
-        }
-
-        .img-blue {
-            aspect-ratio: 1/1;
         }
     }
 
@@ -196,6 +200,1038 @@
                 .img-blue {
                     width: 100%;
                 }
+            }
+        }
+    }
+}
+
+.pax-axenda {
+    .persoaltop .axenda-barra {
+        position: absolute;
+        left: var(--spacing-s);
+        right: var(--spacing-s);
+        bottom: var(--spacing-s);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--spacing-xs);
+
+        button {
+            position: static;
+        }
+    }
+
+    .axenda-vistas {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-s);
+
+        .btnazul {
+            cursor: pointer;
+
+            &:hover,
+            &.activo {
+                background-color: var(--black);
+                color: var(--gray-light);
+            }
+        }
+    }
+
+    @include media-breakpoint-down(xs) {
+        .medioalto h1 {
+            padding-bottom: var(--spacing-xxl);
+        }
+
+        .persoaltop .axenda-barra {
+            justify-content: space-between;
+        }
+    }
+
+    &[data-axenda-vista='calendario'] {
+        #igfae-search-results {
+            display: none;
+        }
+    }
+
+    &[data-axenda-vista='lista'] {
+        .axenda-calendario {
+            display: none;
+        }
+    }
+
+    .block-eventos .list01.is-pasado {
+        overflow: clip;
+        clip-path: inset(0);
+
+        &::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: var(--axenda-diag, 0px);
+            height: 0;
+            border-top: 1px dotted var(--blue);
+            transform-origin: 0 0;
+            transform: rotate(var(--axenda-ang, 0deg));
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            &:hover::after {
+                border-top-color: var(--blue-light);
+            }
+        }
+    }
+
+    .axenda-calendario {
+        --axenda-rotulo-gap: 0.12rem;
+        --axenda-rotulo-tracking: 0.02em;
+
+        padding: var(--spacing-s);
+
+        &[data-axenda-cargando] {
+            min-height: 6rem;
+
+            > :not(.axenda-calendario-espera) {
+                display: none !important;
+            }
+        }
+    }
+
+    .axenda-nav-mes {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        grid-template-rows: auto auto;
+        align-items: start;
+        column-gap: var(--spacing-s);
+        row-gap: var(--spacing-xxxl);
+        padding: 0 0 var(--spacing-s);
+    }
+
+    .axenda-nav-mes-frechas {
+        display: contents;
+    }
+
+    .axenda-nav-mes-casilla {
+        display: inline-flex;
+        align-items: flex-start;
+        gap: var(--axenda-rotulo-gap);
+        box-sizing: border-box;
+        width: auto;
+        min-width: 0;
+        min-height: 0;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        color: var(--blue-dark);
+        font-size: var(--font-size-wws);
+        line-height: 1.2;
+        padding: 0;
+        cursor: pointer;
+
+        &.axenda-mes-btn {
+            align-items: flex-start;
+            align-self: start;
+            min-width: 0;
+            min-height: 0;
+            width: auto;
+            padding: 0;
+        }
+
+        &.axenda-mes-prev {
+            grid-column: 1;
+            grid-row: 2;
+            justify-self: start;
+            justify-content: flex-start;
+            align-items: flex-start;
+            text-align: left;
+            flex-direction: row;
+            gap: var(--spacing-xxs);
+        }
+
+        &.axenda-mes-next {
+            grid-column: 2;
+            grid-row: 2;
+            justify-self: end;
+            justify-content: flex-end;
+            align-items: flex-start;
+            text-align: right;
+            flex-direction: row;
+            gap: var(--spacing-xxs);
+        }
+
+        .axenda-nav-mes-icon {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            align-self: center;
+            font-size: var(--font-size-m);
+            line-height: 1;
+            color: var(--blue);
+            transform: none;
+            transition: none;
+            pointer-events: none;
+
+            svg {
+                display: block;
+                width: auto;
+                height: 0.71em;
+            }
+
+            &--prev {
+                transform: scaleX(-1);
+            }
+
+            &--next {
+                transform: none;
+            }
+        }
+
+        @media (hover: hover) {
+            &.axenda-mes-btn:hover .axenda-nav-mes-icon {
+                transition: none;
+
+                &--prev {
+                    transform: scaleX(-1);
+                }
+
+                &--next {
+                    transform: none;
+                }
+            }
+        }
+
+        .axenda-nav-mes-casilla-label.axenda-mes-titulo {
+            display: inline-flex;
+            align-items: baseline;
+            flex-wrap: wrap;
+            gap: 0;
+            grid-column: auto;
+            align-self: auto;
+            margin: 0;
+            padding: 0;
+            line-height: 0.9;
+            text-decoration: none;
+            pointer-events: none;
+
+            .axenda-mes-titulo__abbr {
+                font-size: var(--font-size-m);
+                line-height: 0.9;
+                text-transform: uppercase;
+            }
+
+            .axenda-mes-titulo__ano {
+                font-size: var(--font-size-m);
+                line-height: 0.9;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        @media (hover: hover) {
+            &.axenda-mes-btn:hover .axenda-nav-mes-casilla-label .axenda-mes-titulo__abbr,
+            &.axenda-mes-btn:hover .axenda-nav-mes-casilla-label .axenda-mes-titulo__ano {
+                text-decoration: underline;
+            }
+        }
+
+        &.axenda-mes-btn:focus-visible .axenda-nav-mes-casilla-label .axenda-mes-titulo__abbr,
+        &.axenda-mes-btn:focus-visible .axenda-nav-mes-casilla-label .axenda-mes-titulo__ano {
+            text-decoration: underline;
+        }
+    }
+
+    .axenda-mes-btn {
+        border: 0;
+        background: transparent;
+        color: var(--blue);
+        cursor: pointer;
+        line-height: 1;
+        min-width: 0;
+        min-height: 0;
+        display: inline-flex;
+        align-items: flex-start;
+        justify-content: inherit;
+        padding: 0;
+        font: inherit;
+        text-align: inherit;
+    }
+
+    .axenda-mes-titulo {
+        display: flex;
+        align-items: flex-start;
+        gap: var(--axenda-rotulo-gap);
+        margin: 0;
+        line-height: 1;
+
+        &__abbr,
+        &__ano {
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+        }
+
+        &__abbr {
+            text-transform: uppercase;
+            letter-spacing: -0.04em;
+            line-height: 0.7;
+        }
+    }
+
+    .axenda-mes-titulo--actual {
+        grid-column: 1;
+        grid-row: 1;
+        align-self: start;
+        gap: 0;
+        padding: 0;
+        margin: 0;
+        text-align: left;
+
+        .axenda-mes-titulo__mes {
+            color: var(--blue);
+            font-size: var(--font-size-xxxl);
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -0.03em;
+            line-height: 0.7;
+        }
+
+        .axenda-mes-titulo__abbr,
+        .axenda-mes-titulo__ano {
+            display: none;
+        }
+    }
+
+    .axenda-hoxe {
+        grid-column: 2;
+        grid-row: 1;
+        justify-self: end;
+        align-self: start;
+        display: inline-flex;
+        align-items: flex-start;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: transparent;
+        color: var(--blue);
+        font: inherit;
+        font-size: var(--font-size-m);
+        line-height: 0.9;
+        letter-spacing: -0.03em;
+        text-align: right;
+        text-transform: uppercase;
+        font-variant-numeric: tabular-nums;
+        cursor: pointer;
+
+        .axenda-hoxe-seg {
+            display: inline-block;
+            min-width: 2ch;
+            text-align: left;
+        }
+
+        @media (hover: hover) {
+            &:hover .axenda-hoxe-data,
+            &:hover .axenda-hoxe-seg {
+                text-decoration: underline;
+            }
+        }
+
+        &:focus-visible .axenda-hoxe-data,
+        &:focus-visible .axenda-hoxe-seg {
+            text-decoration: underline;
+        }
+    }
+
+    .axenda-cal-grade {
+        position: relative;
+        width: 100%;
+        overflow: visible;
+    }
+
+    .axenda-cal-cap {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        margin-bottom: var(--spacing-xxs);
+        text-align: right;
+        color: var(--blue-dark);
+        font-size: var(--font-size-wws);
+        text-transform: uppercase;
+
+        [role='columnheader'] {
+            padding-right: var(--spacing-xxs);
+        }
+
+        .axenda-cal-cap-short {
+            display: none;
+        }
+    }
+
+    .axenda-cal-corpo {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        border-top: 1px dotted var(--blue);
+        border-left: 1px dotted var(--blue);
+        overflow: visible;
+    }
+
+    .axenda-cal-dia {
+        position: relative;
+        min-height: 7.5rem;
+        border-right: 1px dotted var(--blue);
+        border-bottom: 1px dotted var(--blue);
+        padding: var(--spacing-xxs);
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xxs);
+
+        &.is-muted {
+            .axenda-cal-dia-num {
+                opacity: 0.45;
+            }
+        }
+
+        &.is-hoxe {
+            background-color: var(--blue);
+            color: var(--gray-light);
+
+            .axenda-cal-dia-num {
+                color: var(--gray-light);
+                font-weight: 500;
+            }
+
+            .axenda-cal-chip {
+                background-color: var(--gray-light);
+                color: var(--blue-dark);
+            }
+        }
+    }
+
+    .axenda-cal-dia-num {
+        align-self: flex-end;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 1.6rem;
+        min-height: 1.6rem;
+        border-radius: 50%;
+        color: var(--blue-dark);
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        cursor: default;
+    }
+
+    @media (hover: hover) {
+        .axenda-cal-dia:not(.is-muted):not(.is-hoxe):hover .axenda-cal-dia-num {
+            background-color: var(--blue);
+            color: var(--gray-light);
+            font-weight: 500;
+        }
+
+        .axenda-cal-dia.is-hoxe:hover .axenda-cal-dia-num {
+            background-color: var(--gray-light);
+            color: var(--blue-dark);
+        }
+    }
+
+    .axenda-cal-dots {
+        display: none;
+    }
+
+    .axenda-cal-eventos {
+        display: flex;
+        flex-direction: column;
+        gap: 0.2rem;
+        margin-top: auto;
+    }
+
+    .axenda-cal-chip {
+        display: flex;
+        align-items: center;
+        gap: 0.35em;
+        width: 100%;
+        min-width: 0;
+        text-align: left;
+        border: 0;
+        border-radius: 100rem;
+        background: var(--blue);
+        color: var(--gray-light);
+        font-size: var(--font-size-xxs);
+        line-height: 1.2;
+        padding: 0.18rem 0.48rem 0.22rem;
+        text-decoration: none;
+        cursor: pointer;
+        overflow: hidden;
+        touch-action: manipulation;
+
+        @media (hover: none) {
+            -webkit-tap-highlight-color: transparent;
+        }
+        @include transition(background-color, 0.2s);
+        @include transition(color, 0.2s);
+
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--black);
+                color: var(--gray-light);
+            }
+        }
+
+        &.is-panel-open {
+            @media (hover: none) {
+                background-color: var(--blue-dark);
+                color: var(--gray-light);
+            }
+        }
+    }
+
+    .axenda-cal-chip-hora {
+        flex-shrink: 0;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .axenda-cal-chip-titulo-wrap {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .axenda-cal-chip-titulo {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+
+        &.is-marquee {
+            --space: 0.35em;
+            --animation: 8s;
+            display: inline-block;
+            max-width: none;
+            text-overflow: clip;
+            width: max-content;
+            padding-right: var(--space);
+            animation: --marquee-50 var(--animation) infinite linear;
+
+            &::after {
+                content: attr(data-text);
+                padding-left: var(--space);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            &.is-marquee {
+                animation: none;
+            }
+        }
+    }
+
+    .axenda-cal-dia.is-hoxe .axenda-cal-chip {
+        @media (hover: hover) {
+            &:hover {
+                background-color: var(--white);
+                color: var(--blue);
+            }
+        }
+    }
+
+    .axenda-cal-evento-panel {
+        --axenda-panel-frecha-size: 2.25rem;
+
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 25;
+        width: min(22.5rem, calc(100vw - 2.5rem));
+        pointer-events: auto;
+
+        @media (hover: hover) {
+            pointer-events: none;
+        }
+
+        &[hidden] {
+            display: none;
+        }
+
+        &.is-enlace {
+            @media (hover: none) {
+                cursor: pointer;
+            }
+        }
+
+        &__pechar {
+            position: absolute;
+            top: var(--spacing-s);
+            right: var(--spacing-s);
+            z-index: 2;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: var(--axenda-panel-frecha-size);
+            height: var(--axenda-panel-frecha-size);
+            margin: 0;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            color: var(--gray-light);
+            cursor: pointer;
+            line-height: 1;
+
+            &-icon {
+                display: inline-flex;
+                width: 100%;
+                transform: rotate(-45deg);
+
+                svg {
+                    display: block;
+                    width: 100%;
+                    height: auto;
+                }
+            }
+
+            @media (hover: hover) {
+                display: none;
+            }
+        }
+
+        .event-grid-inner {
+            @include event-grid-inner-card;
+            border: 0;
+            min-height: 17rem;
+            background-color: var(--blue);
+            color: var(--gray-light);
+
+            .axenda-cal-evento-panel__titulo {
+                @media (hover: none) {
+                    box-sizing: border-box;
+                    width: 100%;
+                    max-width: 100%;
+                    padding-right: calc(var(--axenda-panel-frecha-size) + var(--spacing-xs));
+                }
+            }
+
+            .bottom {
+                @media (hover: none) {
+                    width: 100%;
+                    box-sizing: border-box;
+                }
+            }
+
+            .titulo,
+            p {
+                color: var(--gray-light);
+            }
+
+            .block-job-postover {
+                display: none;
+            }
+        }
+    }
+
+    .axenda-dia-lista {
+        display: none;
+    }
+
+    .axenda-mes-lista {
+        display: none;
+    }
+
+    @include media-breakpoint-down(sm) {
+        .axenda-calendario {
+            --axenda-mobile-fila-min: 4.5rem;
+            padding: 0;
+        }
+
+        .axenda-calendario[data-axenda-cal-modo='lista'] {
+            --axenda-mes-lista-num-col: 3.25rem;
+
+            position: relative;
+            overflow: visible;
+
+            .axenda-nav-mes {
+                padding: var(--spacing-s);
+            }
+
+            .axenda-cal-grade {
+                display: none;
+            }
+
+            .axenda-dia-lista {
+                display: none !important;
+            }
+
+            .axenda-mes-lista {
+                display: flex;
+                flex-direction: column;
+                gap: 0;
+                margin: 0;
+                padding: 0;
+                border-top: 1px dotted var(--blue);
+            }
+
+            .axenda-mes-lista-dia {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) var(--axenda-mes-lista-num-col);
+                grid-template-rows: auto 1fr;
+                column-gap: var(--spacing-s);
+                row-gap: var(--spacing-xs);
+                align-items: start;
+                min-width: 0;
+                width: 100%;
+                box-sizing: border-box;
+                min-height: var(--axenda-mobile-fila-min);
+                padding: var(--spacing-xs) var(--spacing-s);
+                margin: 0;
+                border-bottom: 1px dotted var(--blue);
+            }
+
+            .axenda-mes-lista-dia-cabeceira,
+            .axenda-mes-lista-dia-label {
+                display: contents;
+            }
+
+            .axenda-mes-lista-dia-label {
+                margin: 0;
+            }
+
+            .axenda-mes-lista-dia-semana {
+                grid-column: 1;
+                grid-row: 1;
+                font-size: var(--font-size-xxs);
+                color: rgba(0, 0, 35, 0.45);
+            }
+
+            .axenda-mes-lista-dia-num {
+                grid-column: 2;
+                grid-row: 1 / span 2;
+                justify-self: end;
+                color: var(--blue-dark);
+                font-variant-numeric: tabular-nums;
+                font-weight: inherit;
+                line-height: 0.7;
+                text-align: right;
+            }
+
+            .axenda-mes-lista-dia.is-selected .axenda-mes-lista-dia-num {
+                font-weight: inherit;
+            }
+
+            .axenda-mes-lista-dia.is-hoxe {
+                background-color: var(--blue);
+                color: var(--gray-light);
+
+                .axenda-mes-lista-dia-semana {
+                    color: var(--gray-light);
+                    opacity: 0.85;
+                }
+
+                .axenda-mes-lista-dia-num {
+                    color: var(--gray-light);
+                    font-weight: inherit;
+                }
+
+                .axenda-cal-chip {
+                    background-color: var(--gray-light);
+                    color: var(--blue-dark);
+
+                    &.is-panel-open {
+                        background-color: var(--blue-dark);
+                        color: var(--gray-light);
+                    }
+                }
+            }
+
+            .axenda-mes-lista-eventos {
+                display: flex;
+                grid-column: 1;
+                grid-row: 2;
+                flex-direction: row;
+                width: 100%;
+                min-width: 0;
+                padding-bottom: 0;
+                align-self: end;
+                align-items: flex-end;
+                justify-content: flex-start;
+                gap: 0.2rem;
+            }
+
+            .axenda-cal-chip {
+                flex: 1 1 0;
+                width: auto;
+                min-width: 0;
+                max-width: none;
+                font-size: var(--font-size-xxs);
+            }
+
+            .axenda-cal-evento-panel {
+                @media (hover: none) {
+                    box-sizing: border-box;
+                    left: var(--spacing-s) !important;
+                    width: calc(100% - var(--axenda-mes-lista-num-col) - (var(--spacing-s) * 2)) !important;
+                    max-width: none;
+                }
+            }
+
+            .axenda-mes-lista-dia {
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+
+        .axenda-calendario[data-axenda-cal-modo='grade'] {
+            .axenda-mes-lista {
+                display: none;
+            }
+        }
+
+        .axenda-hoxe {
+            display: inline-flex;
+            grid-column: 1 / -1;
+            grid-row: 2;
+            justify-self: center;
+            align-self: start;
+            font-size: var(--font-size-s);
+            text-align: center;
+        }
+
+        .axenda-nav-mes {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            grid-template-rows: auto auto;
+            align-items: start;
+            column-gap: var(--spacing-s);
+            row-gap: var(--spacing-xl);
+            border-top: 0;
+            margin: 0;
+            padding: var(--spacing-s);
+        }
+
+        .axenda-mes-titulo--actual {
+            grid-column: 1 / -1;
+            grid-row: 1;
+            justify-self: center;
+            align-self: start;
+            display: inline-flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: center;
+            gap: 0.35rem;
+            min-width: 0;
+            width: 100%;
+            padding: 0;
+            margin: 0;
+            text-align: center;
+
+            .axenda-mes-titulo__mes {
+                display: none;
+            }
+
+            .axenda-mes-titulo__abbr,
+            .axenda-mes-titulo__ano {
+                display: inline;
+            }
+
+            .axenda-mes-titulo__abbr {
+                font-size: var(--font-size-xxxl);
+                line-height: 0.75;
+                letter-spacing: -0.04em;
+                text-transform: uppercase;
+            }
+
+            .axenda-mes-titulo__ano {
+                font-size: var(--font-size-xxxl);
+                line-height: 0.75;
+                letter-spacing: -0.04em;
+                font-variant-numeric: tabular-nums;
+            }
+        }
+
+        .axenda-nav-mes-frechas {
+            display: contents;
+        }
+
+        .axenda-nav-mes-casilla {
+            min-height: 0;
+            border: 0;
+            padding: 0;
+
+            &.axenda-mes-btn {
+                min-height: 0;
+                min-width: 0;
+                width: auto;
+                padding: 0;
+            }
+
+            &.axenda-mes-prev {
+                grid-column: 1;
+                grid-row: 3;
+                justify-self: start;
+                align-self: start;
+                align-items: flex-start;
+                flex-direction: row;
+                gap: var(--spacing-xxs);
+            }
+
+            &.axenda-mes-next {
+                grid-column: 2;
+                grid-row: 3;
+                justify-self: end;
+                align-self: start;
+                align-items: flex-start;
+                flex-direction: row;
+                gap: var(--spacing-xxs);
+            }
+
+            .axenda-nav-mes-icon {
+                font-size: var(--font-size-s);
+            }
+
+            .axenda-nav-mes-casilla-label.axenda-mes-titulo {
+                .axenda-mes-titulo__abbr,
+                .axenda-mes-titulo__ano {
+                    font-size: var(--font-size-s);
+                    line-height: 0.9;
+                }
+            }
+        }
+
+        .axenda-cal-cap {
+            margin-bottom: var(--spacing-xxs);
+            font-size: 0.65rem;
+            letter-spacing: 0.04em;
+            color: rgba(0, 0, 35, 0.45);
+            border: 0;
+            text-align: right;
+
+            [role='columnheader'] {
+                padding-right: 0.9rem;
+            }
+
+            .axenda-cal-cap-full {
+                display: none;
+            }
+
+            .axenda-cal-cap-short {
+                display: inline;
+            }
+        }
+
+        .axenda-cal-corpo {
+            border: 0;
+            row-gap: 0.3rem;
+        }
+
+        .axenda-cal-dia {
+            position: relative;
+            min-height: var(--axenda-mobile-fila-min);
+            height: auto;
+            flex-direction: row;
+            align-items: flex-start;
+            justify-content: flex-end;
+            gap: 0;
+            padding: 0.85rem 0.9rem 0.35rem 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+
+            &.is-hoxe {
+                background: transparent;
+                color: inherit;
+
+                .axenda-cal-dia-num {
+                    display: inline-flex;
+                    align-items: center;
+                    justify-content: center;
+                    min-width: 1.5rem;
+                    min-height: 1.5rem;
+                    color: var(--blue-dark);
+                    font-weight: inherit;
+                    border-radius: 2px;
+                    border: 1px dotted var(--blue);
+                }
+            }
+
+            &.is-muted .axenda-cal-dia-num {
+                opacity: 1;
+                color: rgba(0, 0, 35, 0.28);
+            }
+
+            &.is-selected {
+                background: transparent;
+
+                .axenda-cal-dia-num {
+                    color: var(--blue);
+                }
+            }
+        }
+
+        .axenda-cal-dia-num {
+            font-size: var(--font-size-m);
+            font-variant-numeric: tabular-nums;
+            line-height: 1;
+            margin: 0;
+            text-align: right;
+        }
+
+        .axenda-cal-eventos {
+            display: none;
+        }
+
+        .axenda-cal-dots {
+            position: absolute;
+            top: 1rem;
+            left: 0.28rem;
+            right: auto;
+            display: block;
+            width: 5px;
+            height: 5px;
+            flex: none;
+
+            span {
+                display: none;
+                width: 5px;
+                height: 5px;
+                border-radius: 50%;
+                background-color: var(--blue);
+            }
+
+            span:first-child {
+                display: block;
+            }
+        }
+
+        .axenda-dia-lista {
+            display: block;
+            margin: var(--spacing-s) calc(var(--spacing-s) * -1) 0;
+
+            &[hidden] {
+                display: none;
+            }
+        }
+
+        .axenda-dia-lista-titulo {
+            margin: 0 0 var(--spacing-xs);
+            padding: 0 var(--spacing-s);
+            color: var(--blue-dark);
+            font-size: var(--font-size-s);
+        }
+
+        .axenda-dia-lista-eventos .list01 {
+            display: flex;
+            flex-direction: column;
+            position: relative;
+
+            .middle {
+                margin-top: var(--spacing-s);
+            }
+
+            .arrow {
+                position: absolute;
+                top: var(--spacing-s);
+                right: calc(var(--spacing-s) + 5px);
+                width: 20px;
+                height: auto;
+            }
+
+            .title {
+                margin: var(--spacing-xs) 0;
             }
         }
     }

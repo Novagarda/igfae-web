@@ -258,6 +258,23 @@ class IgfaeUnifiedEvent extends IgfaeEvent {
 		return $result;
 	}
 
+	public function jsonSerialize() {
+		$toJson = parent::jsonSerialize();
+		$toJson['start'] = $this->getDate('Y-m-d H:i:s');
+
+		$finalDate = $this->getFinalDate('Y-m-d H:i:s');
+		if ($finalDate) {
+			$toJson['end'] = $finalDate;
+		}
+
+		$speaker = $this->getToStringSpeaker();
+		if ($speaker) {
+			$toJson['speaker'] = $speaker;
+		}
+
+		return $toJson;
+	}
+
 	public function getSpeaker() {
 		return $this->_speaker;
 	}
