@@ -79,33 +79,7 @@ const axendaPanelUi = {
   hideTimer: null,
   moveRaf: null,
   bound: false,
-  scrollDismissBound: false,
   canHover: typeof window !== 'undefined' && window.matchMedia('(hover: hover)').matches,
-}
-
-function axendaHideEventPanelOnTouchScroll(event) {
-  if (axendaPanelUi.canHover) return
-
-  const panel = axendaPanelUi.panel
-  if (!panel || panel.hidden) return
-  if (!axenda.panel?.querySelector('.axenda-cal-chip.is-panel-open')) return
-
-  const target = event?.target
-  if (target instanceof Node && panel.contains(target)) return
-
-  axendaHideEventPanel()
-}
-
-function axendaBindTouchPanelScrollDismiss() {
-  if (axendaPanelUi.scrollDismissBound || axendaPanelUi.canHover) return
-  axendaPanelUi.scrollDismissBound = true
-
-  const onScroll = (e) => axendaHideEventPanelOnTouchScroll(e)
-  window.addEventListener('scroll', onScroll, { passive: true, capture: true })
-  document.addEventListener('scroll', onScroll, { passive: true, capture: true })
-
-  const scrollRoot = axenda.panel || document.getElementById('axenda-calendario')
-  scrollRoot?.addEventListener('scroll', onScroll, { passive: true, capture: true })
 }
 
 function axendaFormatPanelDate(value) {
@@ -139,14 +113,24 @@ function axendaEnsureEventPanel() {
   panel.setAttribute('role', 'dialog')
   panel.setAttribute('aria-modal', 'true')
   panel.innerHTML = `
-    <button type="button" class="axenda-cal-evento-panel__pechar" aria-label="Pechar">
-      <span class="axenda-cal-evento-panel__pechar-icon" aria-hidden="true">
-        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none" focusable="false">
-          <path d="M9.44103 0.0892155L17.918 8.50457L9.44103 16.9199L8.46915 15.9582L16.0282 8.50457L8.46915 1.05097L9.44103 0.0892155Z" fill="currentColor"/>
-          <path d="M17.1367 9.16992L-0.00164223 9.16992L-0.00164211 7.83415L17.1367 7.83415L17.1367 9.16992Z" fill="currentColor"/>
-        </svg>
-      </span>
-    </button>
+    <div class="axenda-cal-evento-panel__accions">
+      <button type="button" class="axenda-cal-evento-panel__pechar" aria-label="Pechar">
+        <span class="axenda-cal-evento-panel__pechar-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="17" viewBox="0 0 18 17" fill="none" focusable="false">
+            <path d="M9.44103 0.0892155L17.918 8.50457L9.44103 16.9199L8.46915 15.9582L16.0282 8.50457L8.46915 1.05097L9.44103 0.0892155Z" fill="currentColor"/>
+            <path d="M17.1367 9.16992L-0.00164223 9.16992L-0.00164211 7.83415L17.1367 7.83415L17.1367 9.16992Z" fill="currentColor"/>
+          </svg>
+        </span>
+      </button>
+      <button type="button" class="axenda-cal-evento-panel__tanca" aria-label="Pechar">
+        <span class="axenda-cal-evento-panel__tanca-icon" aria-hidden="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 18 18" fill="none" focusable="false">
+            <path d="M3.25 3.25L14.75 14.75" stroke="currentColor" stroke-width="1.33575" stroke-linecap="square"/>
+            <path d="M14.75 3.25L3.25 14.75" stroke="currentColor" stroke-width="1.33575" stroke-linecap="square"/>
+          </svg>
+        </span>
+      </button>
+    </div>
     <div class="event-grid-inner">
       <h2 class="titulo --font-size-s axenda-cal-evento-panel__titulo"></h2>
       <div class="axenda-cal-evento-panel__tipo-wrap" hidden>
@@ -385,10 +369,20 @@ function axendaFillEventPanel(event) {
     const pecharLabel = !axendaPanelUi.canHover && hasUrl ? 'Ir ao evento' : 'Pechar'
     pechar.setAttribute('aria-label', pecharLabel)
   }
+
+  const tanca = panel.querySelector('.axenda-cal-evento-panel__tanca')
+  if (tanca) {
+    tanca.hidden = true
+  }
 }
 
 function axendaShowEventPanel(event, chip, pointer) {
   if (!chip || !event) return
+
+  axenda.panel?.querySelectorAll('.axenda-cal-chip.is-panel-open').forEach((outro) => {
+    outro.classList.remove('is-panel-open')
+  })
+  chip.classList.add('is-panel-open')
 
   const panel = axendaEnsureEventPanel()
   axendaFillEventPanel(event)
@@ -459,6 +453,7 @@ function axendaBindEventPanel() {
     eventPanelEl.addEventListener('click', (e) => {
       if (axendaPanelUi.canHover) return
       if (eventPanelEl.hidden) return
+      if (e.target.closest('.axenda-cal-evento-panel__tanca')) return
 
       const chip = axendaPanelUi.anchorChip
       if (!axendaChipEventUrl(chip)) return
@@ -466,6 +461,15 @@ function axendaBindEventPanel() {
       e.preventDefault()
       e.stopPropagation()
       axendaFollowChipLink(chip)
+    })
+
+    eventPanelEl.addEventListener('click', (e) => {
+      if (axendaPanelUi.canHover) return
+      if (!e.target.closest('.axenda-cal-evento-panel__tanca')) return
+
+      e.preventDefault()
+      e.stopPropagation()
+      axendaHideEventPanel()
     })
   }
 
@@ -531,8 +535,6 @@ function axendaBindEventPanel() {
     if (e.target.closest('.axenda-cal-evento-panel') || e.target.closest('.axenda-cal-chip')) return
     axendaHideEventPanel()
   })
-
-  axendaBindTouchPanelScrollDismiss()
 }
 
 function axendaIsCompact() {
