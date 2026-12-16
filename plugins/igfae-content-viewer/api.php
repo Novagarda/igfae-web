@@ -158,17 +158,27 @@ add_action("wp_ajax_igfae_filter_personal", "api_igfae_filter_personal");
 add_action("wp_ajax_nopriv_igfae_filter_personal", "api_igfae_filter_personal");	
 function api_igfae_filter_personal()
 {
-    $keywords 	= $_POST['igfae-keywords'];
+    $keywords = isset( $_POST['igfae-keywords'] )
+        ? sanitize_text_field( wp_unslash( $_POST['igfae-keywords'] ) )
+        : '';
 
-    $type 			= NULL;
-    $researchLine	= NULL;
+    $type         = NULL;
+    $researchLine = NULL;
 
-    if( $_POST['igfae-type'] != 'ALL') {
-    	$type = $_POST['igfae-type'];
+    if ( isset( $_POST['igfae-type'] ) && $_POST['igfae-type'] !== 'ALL' && $_POST['igfae-type'] !== 'all' ) {
+        $type = sanitize_text_field( wp_unslash( $_POST['igfae-type'] ) );
     }
 
-    if( $_POST['igfae-type2'][0] != 'ALL') {
-    	$researchLine 	= implode(', ', $_POST['igfae-type2']);
+    if ( isset( $_POST['igfae-type2'] ) ) {
+        $type2 = wp_unslash( $_POST['igfae-type2'] );
+        if ( is_array( $type2 ) ) {
+            $type2 = array_map( 'sanitize_text_field', $type2 );
+            if ( ! in_array( 'ALL', $type2, true ) ) {
+                $researchLine = implode( ', ', $type2 );
+            }
+        } elseif ( $type2 !== 'ALL' && $type2 !== 'all' ) {
+            $researchLine = sanitize_text_field( $type2 );
+        }
     }
 	
 	/*

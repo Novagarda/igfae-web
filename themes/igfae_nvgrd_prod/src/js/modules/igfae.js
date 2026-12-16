@@ -19,7 +19,11 @@ export default class Igfae {
       if (!data.get('igfae-type')) {
         data.set('igfae-type', 'all');
       }
-      if (!form.querySelector('[name="igfae-type2"]:checked')) {
+      const type2CheckboxList = form.querySelector('[name="igfae-type2[]"]');
+      const type2Checked = form.querySelector(
+        '[name="igfae-type2"]:checked, [name="igfae-type2[]"]:checked'
+      );
+      if (!type2CheckboxList && !type2Checked) {
         data.set('igfae-type2', 'all');
       }
       if (!data.get('igfae-keywords')) {

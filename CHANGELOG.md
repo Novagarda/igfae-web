@@ -9,6 +9,12 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.9] - 2026-12-16
+
+### Fixed
+
+- **Personnel directory search** *(plugin + theme)* — The shared `#igfae-search-form` AJAX helper added for agenda (`buildEventsFormData` in `igfae.js`) injected `igfae-type2=all` because it only looked for `[name="igfae-type2"]`, while the personnel page uses research-programme checkboxes `igfae-type2[]` with `ALL`. On PHP 8, `api_igfae_filter_personal` then called `implode()` on that string and the AJAX request failed with 500. Harden the personal filter endpoint (array vs scalar, `ALL`/`all`) and skip the events default when the form has `igfae-type2[]` checkboxes (`api.php`, `igfae.js`). Rebuild `assets/js/bundle.js` after deploy.
+
 ## [1.3.8] - 2026-12-16
 
 ### Added
