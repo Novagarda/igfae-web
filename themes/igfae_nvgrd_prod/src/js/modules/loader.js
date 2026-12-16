@@ -48,6 +48,9 @@ export default class PageLoader {
     };
 
     const swup = new Swup(options);
+    // Despois de meter o HTML e antes de quitar a capa: a lista xa vén
+    // pintada; o calendario hai que pedilo aquí para que entre igual.
+    swup.hooks.on('content:replace', () => window.igfaePrepararAxenda?.());
     console.log('starting swup');
   }
 

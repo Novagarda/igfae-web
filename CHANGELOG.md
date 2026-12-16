@@ -9,6 +9,21 @@ The canonical version is in [`VERSION`](VERSION) at the repo root; plugin and th
 
 Only **released** versions appear below. When you cut prod, add a new `## [x.y.z] - YYYY-MM-DD` block at the top of the version list (no `[Unreleased]` section).
 
+## [1.3.8] - 2026-12-16
+
+### Added
+
+- **Agenda calendar view** *(plugin + theme)* — Calendar layout on the agenda page with month navigation, day chips, and a detail panel; extended content-viewer event APIs and models; safer AJAX filtering for programme, type, and date constraints (`page-agenda.twig`, `events.js`, `_events.scss`).
+
+### Changed
+
+- **Agenda calendar UI** *(theme)* — Chip title/time alignment, right-edge text clipping, and blue-dark active chips when the desktop hover panel is open; mobile event card stays open while scrolling within the panel.
+- **Footer logos on mobile** *(theme)* — Anniversary logo full width on small screens; adjusted mobile padding for the circles and large footer logo blocks (`footer.twig`, `_footer.scss`).
+
+### Fixed
+
+- **Agenda calendar after Swup navigation** *(theme)* — Preload calendar events on Swup `content:replace` (alongside the server-rendered list) via `igfaePrepararAxenda()`; ignore late AJAX responses if the calendar panel was replaced; avoid re-running the initial view switch when events are already loaded (`events.js`, `loader.js`).
+
 ## [1.3.7] - 2026-12-11
 
 ### Added

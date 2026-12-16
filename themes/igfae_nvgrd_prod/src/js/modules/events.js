@@ -837,12 +837,15 @@ async function axendaLoadEvents(force = false) {
       throw new Error(`HTTP ${response.status}`)
     }
 
+    if (!axenda.panel?.isConnected) return
+
     const payload = await response.json()
     axenda.events = Array.isArray(payload) ? payload : []
     axendaRenderMonth()
     axendaSetCargando(false)
   } catch (error) {
     console.error('Axenda calendario:', error)
+    if (!axenda.panel?.isConnected) return
     axenda.events = []
     axendaRenderMonth()
     axendaSetCargando(false)
@@ -1325,12 +1328,12 @@ function axendaBindNavControls() {
   }
 }
 
-function initAxenda() {
+function axendaBindShell() {
   axenda.root = document.querySelector('.pax-axenda')
   axenda.panel = document.getElementById('axenda-calendario')
 
   if (!axenda.root || !axenda.panel) {
-    return
+    return false
   }
 
   axenda.gridBody = axenda.panel.querySelector('.axenda-cal-corpo')
@@ -1340,6 +1343,25 @@ function initAxenda() {
   axenda.dayListTitle = axenda.panel.querySelector('.axenda-dia-lista-titulo')
   axenda.dayListEvents = axenda.panel.querySelector('.axenda-dia-lista-eventos')
   axenda.monthList = axenda.panel.querySelector('.axenda-mes-lista')
+  return true
+}
+
+async function igfaePrepararAxenda() {
+  if (!axendaBindShell()) return
+  if (axenda.root.dataset.axendaVista === 'lista') return
+  const now = new Date()
+  axenda.currentMonth = new Date(now.getFullYear(), now.getMonth(), 1)
+  axendaStartAgora()
+  axenda.events = []
+  await axendaLoadEvents()
+}
+
+window.igfaePrepararAxenda = igfaePrepararAxenda
+
+function initAxenda() {
+  if (!axendaBindShell()) {
+    return
+  }
 
   const now = new Date()
   axenda.currentMonth = new Date(now.getFullYear(), now.getMonth(), 1)
@@ -1375,8 +1397,9 @@ function initAxenda() {
     axenda.punteadoObserver.observe(lista)
   }
 
-  axenda.events = []
-  axendaApplyView(axenda.root.dataset.axendaVista || 'calendario')
+  if (axenda.events.length === 0) {
+    axendaApplyView(axenda.root.dataset.axendaVista || 'calendario')
+  }
 }
 
 export default class Events {
